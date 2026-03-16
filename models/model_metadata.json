@@ -1,0 +1,44 @@
+{
+  "feature_columns": [
+    "cpu_percent",
+    "network_in_bytes",
+    "network_out_bytes",
+    "disk_read_bytes",
+    "disk_write_bytes",
+    "cpu_percent_rolling_mean_3",
+    "cpu_percent_rolling_mean_6",
+    "cpu_percent_rolling_std_3",
+    "network_out_bytes_rolling_mean_3",
+    "network_out_bytes_rolling_std_3",
+    "disk_write_bytes_rolling_mean_3",
+    "disk_write_bytes_rolling_std_3",
+    "cpu_lag_1",
+    "cpu_lag_2",
+    "network_out_lag_1",
+    "hour_of_day",
+    "day_of_week",
+    "is_business_hours",
+    "vm_vm-test-linux-01",
+    "vm_vm-test-linux-02",
+    "vm_vm-test-linux-03"
+  ],
+  "classification_labels": [
+    "UNDERUTILIZED",
+    "OPTIMAL",
+    "OVERUTILIZED"
+  ],
+  "regression_metrics": {
+    "mae": 0.015926,
+    "rmse": 0.027795,
+    "r2": -0.1738
+  },
+  "classification_metrics": {
+    "accuracy": 0.9474
+  },
+  "thresholds": {
+    "underutilized_max_cpu": 0.2,
+    "optimal_max_cpu": 0.25
+  },
+  "training_samples": 148,
+  "test_samples": 38
+}

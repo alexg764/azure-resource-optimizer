@@ -1,0 +1,43 @@
+# - Credentials, Project Docs
+.env
+project_documentation/
+
+# - Python
+__pycache__/
+*.pyc
+*.py[cod]
+*.pyo
+*.pyd
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# - Data & Models
+data/metrics.db
+data/*.db
+*.db
+
+# - Model artifacts
+models/*.pkl
+*.pkl
+
+# - Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# - OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# - VSCode
+.vscode/
+
+# - Docker
+*.tar
+
+# - Logs, Other
+*.log
+.idea/

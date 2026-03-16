@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Resource Optimizer</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/custom.css">
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────────────────── -->
+<nav class="navbar navbar-dark px-4 py-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="nav-logo">
+            <i class="bi bi-cpu"></i>
+        </div>
+        <div>
+            <div class="nav-title">Azure Resource Optimizer</div>
+            <div class="nav-sub">ML-powered cost analysis · West US 2</div>
+        </div>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+        <span class="status-pill" id="statusPill">
+            <span class="status-dot"></span>
+            <span id="statusText">Loading...</span>
+        </span>
+        <button class="btn-refresh" onclick="loadAll()" title="Refresh data">
+            <i class="bi bi-arrow-clockwise" id="refreshIcon"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- ── MAIN ───────────────────────────────────────────────────────────── -->
+<main class="container-fluid px-4 py-4">
+
+    <!-- Savings summary cards -->
+    <div class="row g-3 mb-4" id="summaryCards">
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Monthly Savings</div>
+                <div class="stat-value green" id="monthlySavings">—</div>
+                <div class="stat-sub">identified by ML</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Annual Savings</div>
+                <div class="stat-value green" id="annualSavings">—</div>
+                <div class="stat-sub">if recommendations applied</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">VMs Monitored</div>
+                <div class="stat-value" id="totalVms">—</div>
+                <div class="stat-sub">rg-resource-optimizer</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Avg Confidence</div>
+                <div class="stat-value" id="avgConfidence">—</div>
+                <div class="stat-sub">classifier accuracy</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VM Resource Cards -->
+    <div class="section-header mb-3">
+        <span class="section-title">Virtual Machines</span>
+        <span class="section-line"></span>
+    </div>
+    <div class="row g-3 mb-4" id="vmCards">
+        <div class="col-12 text-center py-4 text-muted">
+            <div class="spinner-border spinner-border-sm me-2"></div>Loading VM data...
+        </div>
+    </div>
+
+    <!-- Recommendations table -->
+    <div class="section-header mb-3">
+        <span class="section-title">Recommendations</span>
+        <span class="section-line"></span>
+    </div>
+    <div class="table-card mb-4">
+        <table class="table table-dark table-hover mb-0" id="recsTable">
+            <thead>
+                <tr>
+                    <th>VM</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                    <th>Current Size</th>
+                    <th>Recommended</th>
+                    <th>Monthly Savings</th>
+                    <th>Confidence</th>
+                    <th>Priority</th>
+                </tr>
+            </thead>
+            <tbody id="recsBody">
+                <tr><td colspan="8" class="text-center text-muted py-4">
+                    <div class="spinner-border spinner-border-sm me-2"></div>Loading...
+                </td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- CPU trend chart + detail panel -->
+    <div class="row g-3 mb-4">
+        <div class="col-lg-8">
+            <div class="section-header mb-3">
+                <span class="section-title">CPU Utilization Trend</span>
+                <span class="section-line"></span>
+            </div>
+            <div class="chart-card">
+                <canvas id="cpuChart" height="120"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="section-header mb-3">
+                <span class="section-title">VM Detail</span>
+                <span class="section-line"></span>
+            </div>
+            <div class="detail-card" id="detailCard">
+                <div class="detail-placeholder">
+                    <i class="bi bi-cursor-text"></i>
+                    <p>Click a VM card above to view details</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="dash-footer">
+        <span>Azure Resource Optimizer · ML Pipeline Project · 2026</span>
+        <span id="lastUpdated"></span>
+    </footer>
+
+</main>
+
+<!-- ── SCRIPTS ────────────────────────────────────────────────────────── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="/static/js/charts.js"></script>
+</body>
+</html>
